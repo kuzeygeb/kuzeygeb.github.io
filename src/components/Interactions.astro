@@ -1,0 +1,122 @@
+---
+// Sitedeki küçük etkileşimler: kartlarda eğim, sayaçlar, CV zaman çizelgesi
+---
+
+<script>
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Kartlarda 3D eğim ve ışık (sadece fareli cihazlarda)
+  function initTilt() {
+    if (!finePointer || still) return;
+    document.querySelectorAll<HTMLElement>(".kg-glass-hover").forEach((card) => {
+      if (card.dataset.tilt) return;
+      card.dataset.tilt = "1";
+      card.classList.add("kg-tilt");
+      let raf = 0;
+
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const max = r.width > 600 ? 2.5 : 5;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.transform = `perspective(900px) rotateX(${(0.5 - py) * max}deg) rotateY(${(px - 0.5) * max}deg) translateY(-2px)`;
+          card.style.setProperty("--mx", `${px * 100}%`);
+          card.style.setProperty("--my", `${py * 100}%`);
+        });
+      });
+
+      card.addEventListener("pointerleave", () => {
+        cancelAnimationFrame(raf);
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // 5. İstatistiklerin sayarak gelmesi
+  function initCount() {
+    if (still) return;
+    const els = document.querySelectorAll<HTMLElement>("[data-count]");
+    if (!els.length) return;
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        runCount(entry.target as HTMLElement);
+      });
+    }, { threshold: 0.6 });
+
+    els.forEach((el) => {
+      if (el.dataset.counted) return;
+      const m = (el.textContent || "").trim().match(/^(\D*)([\d,]+)(.*)$/);
+      if (!m) return;
+      el.dataset.counted = "1";
+      el.dataset.prefix = m[1];
+      el.dataset.num = m[2];
+      el.dataset.suffix = m[3];
+      el.textContent = m[1] + "0" + m[3];
+      io.observe(el);
+    });
+  }
+
+  function runCount(el: HTMLElement) {
+    const raw = el.dataset.num || "0";
+    const target = parseInt(raw.replace(/,/g, ""), 10);
+    const comma = raw.includes(",");
+    const pre = el.dataset.prefix || "";
+    const suf = el.dataset.suffix || "";
+    const dur = 1400;
+    const t0 = performance.now();
+
+    const tick = (now: number) => {
+      const k = Math.min((now - t0) / dur, 1);
+      const v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      el.textContent = pre + (comma ? v.toLocaleString("en-US") : String(v)) + suf;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // 6. CV zaman çizelgesinin kaydırınca dolması
+  function initTimeline() {
+    const items = Array.from(document.querySelectorAll<HTMLElement>(".kg-tl-item"));
+    if (!items.length) return;
+
+    if (still) {
+      items.forEach((el) => {
+        el.classList.add("is-active");
+        el.style.setProperty("--fill", "100%");
+      });
+      return;
+    }
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const mark = window.innerHeight * 0.6;
+      items.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const fill = Math.max(0, Math.min(1, (mark - r.top) / Math.max(r.height, 1)));
+        el.style.setProperty("--fill", `${(fill * 100).toFixed(1)}%`);
+        el.classList.toggle("is-active", r.top < mark);
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
+  initTilt();
+  initCount();
+  initTimeline();
+</script>

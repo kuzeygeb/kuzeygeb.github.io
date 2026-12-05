@@ -1,0 +1,41 @@
+---
+// Paylaşım görseli: /og adresini aç, #og-card'ın ekran görüntüsünü al, sonra bu dosyayı sil.
+import AxisScene from "../components/AxisScene.astro";
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en" data-theme="kg_dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>OG image</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Unbounded:wght@800&display=swap" rel="stylesheet" />
+  </head>
+  <body style="margin:0;background:#1a1a1a;">
+    <div
+      id="og-card"
+      data-axis-hero
+      class="relative overflow-hidden"
+      style="width:1200px;height:630px;background:radial-gradient(ellipse at 78% 50%, rgba(47,102,166,0.55), transparent 62%),linear-gradient(180deg,#03060f 0%,#0a1a3c 65%,#173c70 100%);"
+    >
+      <div class="absolute inset-0 grid grid-cols-[1.25fr_1fr] items-center gap-4 px-[72px]">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-white/25 px-4 py-1.5 text-[15px] text-white/85">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#3ddc97]"></span>
+            Based in İstanbul · Open to opportunities
+          </div>
+          <h1 class="font-display font-extrabold text-white text-[48px] leading-[1.25] tracking-tight mt-7">
+            KUZEY ÇAĞAN<br />GEBRECİOĞLU
+          </h1>
+          <p class="text-white text-[28px] font-medium mt-6">Finance · Data · International affairs</p>
+          <p class="text-white/70 text-[19px] mt-2">International Relations graduate</p>
+          <p class="font-display text-white/55 tracking-[0.3em] text-[13px] mt-10">KUZEYGEB.GITHUB.IO</p>
+        </div>
+        <AxisScene class="h-[560px]" />
+      </div>
+    </div>
+  </body>
+</html>

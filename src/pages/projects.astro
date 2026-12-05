@@ -1,0 +1,173 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MonteCarlo from "../components/MonteCarlo.astro";
+import { AXIS_URL, GITHUB_URL } from "../config";
+
+const axisFeatures = [
+  { en: "Monte Carlo simulation, game theory and agent-based modelling", tr: "Monte Carlo simülasyonu, oyun teorisi ve ajan tabanlı modelleme" },
+  { en: "Bilateral, coalition and scenario analysis with sensitivity testing", tr: "Duyarlılık testli ikili ilişki, koalisyon ve senaryo analizi" },
+  { en: "NLP-based diplomatic discourse analysis and live GDELT media data", tr: "NLP tabanlı diplomatik söylem analizi ve canlı GDELT medya verisi" },
+  { en: "193 countries, using data from the World Bank, SIPRI, V-Dem and Freedom House", tr: "Dünya Bankası, SIPRI, V-Dem ve Freedom House verileriyle 193 ülke" },
+];
+
+const groups = [
+  {
+    en: "Erasmus+ KA220-YOU projects",
+    tr: "Erasmus+ KA220-YOU projeleri",
+    items: [
+      {
+        img: "/Inclusive resillience albania.jpg",
+        tagEn: "Erasmus+ · Tirana", tagTr: "Erasmus+ · Tiran",
+        titleEn: "Inclusive Resilience", titleTr: "Inclusive Resilience",
+        descEn: "Facilitated disaster-resilience and climate-adaptation workshops for young Paralympic athletes, in coordination with the Turkish National Paralympic Committee.",
+        descTr: "Türkiye Milli Paralimpik Komitesi koordinasyonunda genç Paralimpik sporculara afete dayanıklılık ve iklim uyumu atölyeleri.",
+      },
+      {
+        img: "/Hearken the youth france.jpg",
+        tagEn: "Erasmus+ · Strasbourg", tagTr: "Erasmus+ · Strazburg",
+        titleEn: "Hearken the Youth", titleTr: "Hearken the Youth",
+        descEn: "Co-designed sports-based inclusion toolkits for deaf youth and European youth workers.",
+        descTr: "İşitme engelli gençler ve Avrupalı gençlik çalışanları için sporla sosyal içerme araç setlerinin ortak tasarımı.",
+      },
+      {
+        img: "/Hearken the youth ankara.jpg",
+        tagEn: "Erasmus+ · Ankara", tagTr: "Erasmus+ · Ankara",
+        titleEn: "Hearken the Youth: Ankara module", titleTr: "Hearken the Youth: Ankara modülü",
+        descEn: "Delivered the Ankara module for hearing-impaired youth and volunteer leaders, introducing adapted sports and the SDGs.",
+        descTr: "İşitme engelli gençler ve gönüllü liderler için uyarlanmış spor ve SKA'ları tanıtan Ankara modülü.",
+      },
+      {
+        img: "/avrupa parlementosu ziyareti.jpg",
+        tagEn: "Strasbourg", tagTr: "Strazburg",
+        titleEn: "European Parliament study visit", titleTr: "Avrupa Parlamentosu çalışma ziyareti",
+        descEn: "Observer sessions on EU legislative procedures and youth participation.",
+        descTr: "AB yasama süreçleri ve gençlik katılımı üzerine gözlemci oturumları.",
+      },
+    ],
+  },
+  {
+    en: "Interpreting",
+    tr: "Çevirmenlik",
+    items: [
+      {
+        img: "/Estonya Büyükelçisi Väino Reinart resepsiyonunda.jpg",
+        tagEn: "Reception", tagTr: "Resepsiyon",
+        titleEn: "Interpreting for the Ambassador of Estonia", titleTr: "Estonya Büyükelçisi için çevirmenlik",
+        descEn: "Consecutive interpreting for H.E. Väino Reinart, Ambassador of Estonia, at an official reception.",
+        descTr: "Estonya Büyükelçisi Väino Reinart için resmi bir resepsiyonda ardıl çeviri.",
+      },
+      {
+        img: "/estonya büyükelçisi Väino Reinart_ın çevirmenliğini yaparken bir kare.jpg",
+        tagEn: "Field event", tagTr: "Saha etkinliği",
+        titleEn: "Interpreting at a field event", titleTr: "Saha etkinliğinde çevirmenlik",
+        descEn: "Consecutive interpreting for Ambassador Väino Reinart during a field event.",
+        descTr: "Büyükelçi Väino Reinart için bir saha etkinliğinde ardıl çeviri.",
+      },
+    ],
+  },
+  {
+    en: "Let's Do It! Türkiye",
+    tr: "Let's Do It! Türkiye",
+    items: [
+      {
+        img: "/Döngüsel ekonomi.jpg",
+        tagEn: "Sustainability", tagTr: "Sürdürülebilirlik",
+        titleEn: "Circular economy & zero-waste trainings", titleTr: "Döngüsel ekonomi ve sıfır atık eğitimleri",
+        descEn: "60+ non-formal workshops for 2,500+ participants across Türkiye, aligned with SDG 12 and SDG 13.",
+        descTr: "Türkiye genelinde 2.500'ü aşkın katılımcıya, SKA 12 ve 13 ile uyumlu 60'tan fazla yaygın eğitim atölyesi.",
+      },
+      {
+        img: "/Dünya Temizlik gününden bir kare_.jpg",
+        tagEn: "World Cleanup Day", tagTr: "Dünya Temizlik Günü",
+        titleEn: "World Cleanup Day", titleTr: "Dünya Temizlik Günü",
+        descEn: "Led volunteer mobilization and waste-audit data collection for World Cleanup Day.",
+        descTr: "Dünya Temizlik Günü kapsamında gönüllü mobilizasyonu ve atık denetimi verisi toplama.",
+      },
+      {
+        img: "/Proje Döngüsü Yönetimi eğitimi verirken 1_.jpg",
+        tagEn: "Training", tagTr: "Eğitim",
+        titleEn: "Project Cycle Management workshops", titleTr: "Proje Döngüsü Yönetimi atölyeleri",
+        descEn: "Trained volunteer coordinators in logical frameworks, problem-tree analysis and KPI tracking.",
+        descTr: "Gönüllü koordinatörlere mantıksal çerçeve, problem ağacı analizi ve performans göstergesi takibi eğitimi.",
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Projects | Kuzey Çağan Gebrecioğlu" sideBarActiveItemID="projects">
+  <header class="mb-12">
+    <p class="font-display text-[11px] tracking-[0.35em] text-primary">KUZEY ÇAĞAN GEBRECİOĞLU</p>
+    <h1 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-4">
+      <span class="lang-en">PROJECTS</span><span class="lang-tr hidden">PROJELER</span>
+    </h1>
+    <p class="text-white/70 mt-3">
+      <span class="lang-en">An analysis tool I built, international projects and field work.</span>
+      <span class="lang-tr hidden">Geliştirdiğim analiz aracı, uluslararası projeler ve saha çalışmaları.</span>
+    </p>
+  </header>
+
+  <section class="mb-14">
+    <h2 class="kg-title mb-6"><span class="lang-en">Featured project</span><span class="lang-tr hidden">Öne çıkan proje</span></h2>
+    <div class="kg-glass p-6 sm:p-8 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 text-xs text-[#3ddc97] border border-[#3ddc97]/30 rounded-full px-3 py-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#3ddc97]"></span>
+          <span class="lang-en">Live web app</span><span class="lang-tr hidden">Canlı web uygulaması</span>
+        </span>
+        <h3 class="font-display font-extrabold text-4xl text-white mt-4">AXIS</h3>
+        <p class="text-white/80 mt-1">
+          <span class="lang-en">International relations analysis tool</span>
+          <span class="lang-tr hidden">Uluslararası ilişkiler analiz aracı</span>
+        </p>
+        <ul class="mt-4 space-y-2 text-sm text-white/70">
+          {axisFeatures.map((f) => (
+            <li class="flex gap-2">
+              <span class="text-primary">—</span>
+              <span><span class="lang-en">{f.en}</span><span class="lang-tr hidden">{f.tr}</span></span>
+            </li>
+          ))}
+        </ul>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a href={AXIS_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-white text-[#06122b] font-semibold text-sm px-5 py-2.5 hover:bg-white/90 transition">
+            <span class="lang-en">Launch Axis ↗</span><span class="lang-tr hidden">Axis'i aç ↗</span>
+          </a>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-white/30 text-white text-sm px-5 py-2.5 hover:bg-white/10 transition">
+            GitHub ↗
+          </a>
+        </div>
+        <p class="text-xs text-white/45 mt-5">
+          <span class="lang-en">© Kuzey Çağan Gebrecioğlu. All rights reserved; academic use permitted with attribution.</span>
+          <span class="lang-tr hidden">© Kuzey Çağan Gebrecioğlu. Tüm hakları saklıdır; atıf yapılarak akademik amaçla kullanılabilir.</span>
+        </p>
+      </div>
+      <MonteCarlo />
+    </div>
+  </section>
+
+  {groups.map((group) => (
+    <section class="mb-14">
+      <h2 class="kg-title mb-6"><span class="lang-en">{group.en}</span><span class="lang-tr hidden">{group.tr}</span></h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {group.items.map((item) => (
+          <a href="/gallery" class="kg-glass kg-glass-hover overflow-hidden block group">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src={encodeURI(item.img)} alt={item.titleEn} loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-5">
+              <div class="text-[11px] tracking-[0.2em] uppercase text-primary">
+                <span class="lang-en">{item.tagEn}</span><span class="lang-tr hidden">{item.tagTr}</span>
+              </div>
+              <h3 class="text-white font-semibold mt-2">
+                <span class="lang-en">{item.titleEn}</span><span class="lang-tr hidden">{item.titleTr}</span>
+              </h3>
+              <p class="text-sm text-white/65 leading-relaxed mt-2">
+                <span class="lang-en">{item.descEn}</span><span class="lang-tr hidden">{item.descTr}</span>
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

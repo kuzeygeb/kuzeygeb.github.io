@@ -1,0 +1,176 @@
+---
+const { class: className = "" } = Astro.props;
+---
+
+<div id="axis-scene" class:list={["relative w-full axis-fallback", className]} aria-hidden="true"></div>
+
+<script>
+  import * as THREE from "three";
+
+  function init() {
+    const wrap = document.getElementById("axis-scene");
+    if (!wrap || wrap.dataset.ready) return;
+    wrap.dataset.ready = "1";
+    try {
+      start(wrap);
+      wrap.classList.remove("axis-fallback");
+    } catch (err) {
+      wrap.classList.add("axis-fallback");
+    }
+  }
+
+  function start(wrap: HTMLElement) {
+    const small = window.matchMedia("(max-width: 768px)").matches;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    const canvas = renderer.domElement;
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.display = "block";
+    wrap.appendChild(canvas);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0, 8);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const studio = new THREE.Scene();
+    studio.background = new THREE.Color(0x081226);
+    const panel = (hex: number, power: number, x: number, y: number, z: number, w: number, h: number) => {
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(power), side: THREE.DoubleSide })
+      );
+      mesh.position.set(x, y, z);
+      mesh.lookAt(0, 0, 0);
+      studio.add(mesh);
+    };
+    panel(0xffffff, 4, 0, 5, 2, 7, 2);
+    panel(0x5aa8ff, 3, -5, 0, 1, 2, 7);
+    panel(0xff8a4c, 2.6, 5, -1, 1.5, 2, 6);
+    panel(0xcfe3ff, 1.6, 0, -5, -3, 9, 2);
+    panel(0xffffff, 2, 2, 2, -5, 3, 3);
+    scene.environment = pmrem.fromScene(studio, 0.03).texture;
+    pmrem.dispose();
+
+    const chrome = new THREE.MeshStandardMaterial({ color: 0xe6ecf4, metalness: 1, roughness: 0.16 });
+    const facets = new THREE.MeshStandardMaterial({ color: 0xdfe7f2, metalness: 1, roughness: 0.12, flatShading: true });
+    const copper = new THREE.MeshStandardMaterial({ color: 0xe08f5f, metalness: 1, roughness: 0.22 });
+    const seg = small ? 96 : 200;
+
+    const baseScale = small ? 0.9 : 1;
+    const group = new THREE.Group();
+    group.scale.setScalar(baseScale);
+    scene.add(group);
+
+    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1), facets);
+    group.add(core);
+
+    const tilt = 0.42;
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 4.4, 24), chrome);
+    rod.rotation.z = tilt;
+    group.add(rod);
+    [1, -1].forEach((s) => {
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.09, 24, 24), copper);
+      cap.position.set(-Math.sin(tilt) * 2.2 * s, Math.cos(tilt) * 2.2 * s, 0);
+      group.add(cap);
+    });
+
+    const ringDefs: [number, number, THREE.Material, [number, number, number]][] = [
+      [1.55, 0.05, chrome, [1.2, 0.2, 0]],
+      [1.85, 0.035, copper, [0.3, 1.1, 0.4]],
+      [2.1, 0.025, chrome, [1.7, -0.5, 0.9]],
+    ];
+    const rings = ringDefs.map(([radius, tube, material, rot]) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 24, seg), material);
+      ring.rotation.set(rot[0], rot[1], rot[2]);
+      group.add(ring);
+      return ring;
+    });
+
+    const satellite = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), chrome);
+    group.add(satellite);
+
+    const light = new THREE.DirectionalLight(0xffffff, 1.2);
+    light.position.set(3, 4, 5);
+    scene.add(light);
+
+    let tx = 0, ty = 0, cx = 0, cy = 0, t = 0, raf = 0, visible = true;
+    let scrollTarget = 0, sp = 0;
+
+    function resize() {
+      const w = wrap.clientWidth || 1;
+      const h = wrap.clientHeight || 1;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      if (!raf) renderer.render(scene, camera);
+    }
+
+    const hero = (wrap.closest("[data-axis-hero]") as HTMLElement | null) || wrap;
+    hero.addEventListener("pointermove", (e) => {
+      const ev = e as PointerEvent;
+      const box = wrap.getBoundingClientRect();
+      tx = ((ev.clientX - box.left) / box.width - 0.5) * 0.9;
+      ty = ((ev.clientY - box.top) / box.height - 0.5) * 0.6;
+    });
+    hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
+
+    // Kaydırma: hero ekrandan çıktıkça 0'dan 1'e gider
+    function readScroll() {
+      const r = hero.getBoundingClientRect();
+      scrollTarget = Math.max(0, Math.min(1, -r.top / Math.max(r.height, 1)));
+    }
+    window.addEventListener("scroll", readScroll, { passive: true });
+    readScroll();
+
+    function frame() {
+      t += 0.01;
+      cx += (tx - cx) * 0.05;
+      cy += (ty - cy) * 0.05;
+      sp += (scrollTarget - sp) * 0.08;
+      group.rotation.y = t * 0.35 + cx + sp * 2.2;
+      group.rotation.x = cy + sp * 0.5;
+      group.position.y = Math.sin(t * 1.2) * 0.08;
+      group.scale.setScalar(baseScale * (1 - sp * 0.2));
+      rings[0].scale.setScalar(1 + sp * 0.12);
+      rings[1].scale.setScalar(1 + sp * 0.2);
+      rings[2].scale.setScalar(1 + sp * 0.28);
+      rings[0].rotation.z += 0.004;
+      rings[1].rotation.x += 0.003;
+      rings[2].rotation.y -= 0.0025;
+      core.rotation.y -= 0.006;
+      satellite.position.set(Math.cos(t * 1.4) * 1.85, Math.sin(t * 1.4) * 0.6, Math.sin(t * 1.4) * 1.75);
+      satellite.rotation.x += 0.03;
+      satellite.rotation.y += 0.02;
+      renderer.render(scene, camera);
+      raf = !still && visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+    }
+
+    function play() {
+      if (!still && !raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+
+    new ResizeObserver(resize).observe(wrap);
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      play();
+    }).observe(wrap);
+    document.addEventListener("visibilitychange", play);
+
+    resize();
+    if (still) {
+      group.rotation.set(0.25, 0.6, 0);
+      renderer.render(scene, camera);
+    } else {
+      play();
+    }
+  }
+
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>

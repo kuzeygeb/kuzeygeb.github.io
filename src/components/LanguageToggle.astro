@@ -1,0 +1,60 @@
+---
+---
+<div class="lang-toggle-container inline-flex items-center rounded-full border border-white/15 p-0.5">
+  <button type="button" class="btn-lang-en px-2.5 py-1 text-[11px] font-bold rounded-full transition-all bg-white text-[#06122b]" title="Switch to English">
+    EN
+  </button>
+  <button type="button" class="btn-lang-tr px-2.5 py-1 text-[11px] font-semibold rounded-full transition-all text-white/60 hover:text-white" title="Türkçe sürümüne geç">
+    TR
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    var ACTIVE_CLASS = "px-2.5 py-1 text-[11px] font-bold rounded-full transition-all bg-white text-[#06122b]";
+    var INACTIVE_CLASS = "px-2.5 py-1 text-[11px] font-semibold rounded-full transition-all text-white/60 hover:text-white";
+
+    var savedLang = localStorage.getItem("site_lang") || "en";
+    document.documentElement.lang = savedLang;
+
+    function applyLanguage(lang) {
+      localStorage.setItem("site_lang", lang);
+      document.documentElement.lang = lang;
+
+      var enEls = document.querySelectorAll(".lang-en");
+      var trEls = document.querySelectorAll(".lang-tr");
+      if (lang === "tr") {
+        enEls.forEach(function (el) { el.classList.add("hidden"); });
+        trEls.forEach(function (el) { el.classList.remove("hidden"); });
+      } else {
+        trEls.forEach(function (el) { el.classList.add("hidden"); });
+        enEls.forEach(function (el) { el.classList.remove("hidden"); });
+      }
+
+      document.querySelectorAll(".btn-lang-en").forEach(function (btn) {
+        btn.className = "btn-lang-en " + (lang === "en" ? ACTIVE_CLASS : INACTIVE_CLASS);
+      });
+      document.querySelectorAll(".btn-lang-tr").forEach(function (btn) {
+        btn.className = "btn-lang-tr " + (lang === "tr" ? ACTIVE_CLASS : INACTIVE_CLASS);
+      });
+    }
+
+    function setupLanguageToggles() {
+      applyLanguage(localStorage.getItem("site_lang") || "en");
+      document.querySelectorAll(".btn-lang-en").forEach(function (btn) {
+        var b = btn.cloneNode(true);
+        btn.parentNode.replaceChild(b, btn);
+        b.addEventListener("click", function () { applyLanguage("en"); });
+      });
+      document.querySelectorAll(".btn-lang-tr").forEach(function (btn) {
+        var b = btn.cloneNode(true);
+        btn.parentNode.replaceChild(b, btn);
+        b.addEventListener("click", function () { applyLanguage("tr"); });
+      });
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupLanguageToggles);
+    else setupLanguageToggles();
+    document.addEventListener("astro:page-load", setupLanguageToggles);
+  })();
+</script>

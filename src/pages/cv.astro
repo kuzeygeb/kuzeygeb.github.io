@@ -1,0 +1,227 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimeLineElement from "../components/cv/TimeLine.astro";
+import { EMAIL, LINKEDIN_URL } from "../config";
+
+const pill = "inline-flex rounded-full border border-white/15 px-3 py-1 text-xs text-white/80";
+---
+
+<BaseLayout title="Curriculum Vitae | Kuzey Çağan Gebrecioğlu" sideBarActiveItemID="cv">
+  <header class="mb-10">
+    <p class="font-display text-[11px] tracking-[0.35em] text-primary">KUZEY ÇAĞAN GEBRECİOĞLU</p>
+    <h1 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-4">
+      <span class="lang-en">CURRICULUM VITAE</span>
+      <span class="lang-tr hidden">ÖZGEÇMİŞ</span>
+    </h1>
+    <p class="text-white/70 mt-3">
+      <span class="lang-en">International Relations graduate · Finance, data and international projects · İstanbul</span>
+      <span class="lang-tr hidden">Uluslararası İlişkiler mezunu · Finans, veri ve uluslararası projeler · İstanbul</span>
+    </p>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <a href={`mailto:${EMAIL}`} class="inline-flex items-center rounded-full bg-white text-[#06122b] font-semibold text-sm px-5 py-2.5 hover:bg-white/90 transition">
+        <span class="lang-en">Contact via email</span><span class="lang-tr hidden">E-posta gönder</span>
+      </a>
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-white/30 text-white text-sm px-5 py-2.5 hover:bg-white/10 transition">
+        LinkedIn ↗
+      </a>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+    <div class="kg-glass p-5 text-center">
+      <div class="font-display font-extrabold text-xl text-white">Halkbank</div>
+      <div class="text-xs text-white/55 mt-1"><span class="lang-en">Banking internship</span><span class="lang-tr hidden">Bankacılık stajı</span></div>
+    </div>
+    <div class="kg-glass p-5 text-center">
+      <div class="font-display font-extrabold text-xl text-white">2,500+</div>
+      <div class="text-xs text-white/55 mt-1"><span class="lang-en">Participants trained</span><span class="lang-tr hidden">Eğitim verilen katılımcı</span></div>
+    </div>
+    <div class="kg-glass p-5 text-center">
+      <div class="font-display font-extrabold text-xl text-white">60+</div>
+      <div class="text-xs text-white/55 mt-1"><span class="lang-en">Workshops delivered</span><span class="lang-tr hidden">Atölye</span></div>
+    </div>
+    <div class="kg-glass p-5 text-center">
+      <div class="font-display font-extrabold text-xl text-white">Axis</div>
+      <div class="text-xs text-white/55 mt-1"><span class="lang-en">Live analysis tool</span><span class="lang-tr hidden">Canlı analiz aracı</span></div>
+    </div>
+  </div>
+
+  <section class="kg-glass p-6 sm:p-8 mb-14">
+    <h2 class="kg-title mb-4"><span class="lang-en">Profile</span><span class="lang-tr hidden">Profil</span></h2>
+    <p class="text-sm sm:text-base leading-relaxed text-white/80 lang-en">
+      International Relations graduate (June 2026) starting a career in audit and finance. Banking operations and documentation experience from a Halkbank branch internship, public procurement data analysis at Transparency International Türkiye, and over a year of guideline-based quality evaluation work where accuracy and consistency were the core of the job. Confident MS Office user with basic Python and C1 English, experienced in reporting to institutional stakeholders through Let's Do It! Türkiye and Erasmus+ projects. Based in İstanbul and available full-time.
+    </p>
+    <p class="text-sm sm:text-base leading-relaxed text-white/80 lang-tr hidden">
+      Haziran 2026'da Uluslararası İlişkiler'den mezun oldum ve kariyerime denetim ve finans alanında başlıyorum. Halkbank şube stajında işlem ve dokümantasyon deneyimi kazandım, Transparency International Türkiye'de kamu alımı verilerini analiz ettim ve bir yılı aşkın süre doğruluk ve tutarlılığın esas olduğu yönerge temelli kalite değerlendirme işlerinde çalıştım. MS Office'i rahatlıkla, Python'u temel düzeyde kullanıyorum; İngilizcem C1. Let's Do It! Türkiye ve Erasmus+ projelerinde kurumsal paydaşlara raporlama yaptım. İstanbul'dayım ve tam zamanlı çalışabilirim.
+    </p>
+  </section>
+
+  <section class="mb-14">
+    <h2 class="kg-title mb-6"><span class="lang-en">Experience</span><span class="lang-tr hidden">Deneyim</span></h2>
+    <div class="time-line-container">
+      <TimeLineElement title="Finance Intern" subtitle="Jul 2025 – Aug 2025 · Halkbank (Aydın)">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Supported daily branch operations, including transaction processing, customer service and documentation.</span>
+            <span class="lang-tr hidden">Şubenin günlük operasyonlarında işlem, müşteri hizmetleri ve dokümantasyon süreçlerine destek verildi.</span>
+          </li>
+          <li>
+            <span class="lang-en">Led the digitization of the branch's 15-year paper archive as part of its digital transformation, making records faster to retrieve.</span>
+            <span class="lang-tr hidden">Şubenin dijital dönüşümü kapsamında 15 yıllık fiziki arşivin dijitalleştirilmesi yönetildi; belgelere erişim hızlandırıldı.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Research Intern" subtitle="Jul 2025 – Sep 2025 · Transparency International Türkiye (İstanbul, remote)">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Monitored public procurement records for the Integrity Watch Project; carried out quantitative and qualitative analysis and helped draft published transparency briefs.</span>
+            <span class="lang-tr hidden">Integrity Watch Projesi kapsamında kamu alımları izlendi; nicel ve nitel analiz yapılarak yayımlanan şeffaflık raporlarının hazırlanmasına katkı sağlandı.</span>
+          </li>
+          <li>
+            <span class="lang-en">Supported governance and accountability research under the MATRA Project (Embassy of the Kingdom of the Netherlands).</span>
+            <span class="lang-tr hidden">Hollanda Krallığı Büyükelçiliği destekli MATRA Projesi'nde yönetişim ve hesap verebilirlik araştırmalarına destek verildi.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Search Quality Specialist & AI Trainer" subtitle="Aug 2024 – Aug 2025 · Gini Talent & Outlier (remote)">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Evaluated search results and AI-generated output against detailed written guidelines, applying the same standards consistently across a high volume of tasks.</span>
+            <span class="lang-tr hidden">Arama sonuçları ve yapay zekâ çıktıları ayrıntılı yazılı yönergelere göre değerlendirildi; yüksek hacimli görevlerde aynı standartlar tutarlı biçimde uygulandı.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Field Researcher" subtitle="Jul 2024 – Sep 2024 · Ipsos (İzmir)">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Conducted in-person surveys and interviews and handled data entry in line with methodological and ethical protocols.</span>
+            <span class="lang-tr hidden">Metodolojik ve etik protokollere uygun olarak yüz yüze anket ve görüşmeler yapıldı, veri girişi yürütüldü.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Director of Strategic Partnerships · Board of Directors" subtitle="2026 · Let's Do It! Türkiye">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Joined the association's board of directors and took responsibility for its strategic partnerships.</span>
+            <span class="lang-tr hidden">Derneğin yönetim kuruluna katılarak stratejik ortaklıklardan sorumlu olarak görev alındı.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Resource Development Team" subtitle="Jun 2026 – Nov 2026 · LCOY Türkiye 2026">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Worked on sponsorship and partnership outreach to public institutions, companies and NGOs for the youth climate conference hosted by Let's Do It! Türkiye.</span>
+            <span class="lang-tr hidden">Let's Do It! Türkiye'nin üstlendiği gençlik iklim konferansı için kamu kurumları, şirketler ve STK'larla sponsorluk ve ortaklık görüşmelerinde görev alındı.</span>
+          </li>
+          <li>
+            <span class="lang-en">LCOY Türkiye is the Local Conference of Youth on Climate Change, officially recognized by UNFCCC YOUNGO.</span>
+            <span class="lang-tr hidden">LCOY Türkiye, UNFCCC YOUNGO tarafından resmi olarak tanınan İklim Değişikliği Yerel Gençlik Konferansı'dır.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Trainer (hybrid)" subtitle="Feb 2025 – Nov 2026 · Let's Do It! Türkiye">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Designed and delivered 60+ training modules on sustainability, waste management and civic engagement for 2,500+ participants, from primary school pupils to university students.</span>
+            <span class="lang-tr hidden">Sürdürülebilirlik, atık yönetimi ve toplumsal katılım üzerine 60'tan fazla eğitim modülü tasarlanıp ilkokuldan üniversiteye 2.500'ü aşkın katılımcıya sunuldu.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Training Coordinator (hybrid)" subtitle="Dec 2024 – Mar 2026 · Let's Do It! Türkiye">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Coordinated nationwide operations; recruited, onboarded and mentored volunteer trainers in university chapters.</span>
+            <span class="lang-tr hidden">Ülke çapında eğitimler koordine edildi; üniversitelerdeki gönüllü eğitmenler seçildi ve yetiştirildi.</span>
+          </li>
+          <li>
+            <span class="lang-en">Tracked program outcomes and prepared stakeholder impact reports aligned with Erasmus+ indicators and the UN SDGs.</span>
+            <span class="lang-tr hidden">Program çıktıları takip edildi; Erasmus+ göstergeleri ve BM SKA'larla uyumlu paydaş etki raporları hazırlandı.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Foreign Policy Intern" subtitle="Aug 2024 · Foreign Policy Institute (remote)">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Wrote weekly analytical reports on geopolitical developments, applying foreign policy frameworks to current events.</span>
+            <span class="lang-tr hidden">Jeopolitik gelişmeler üzerine dış politika çerçeveleriyle haftalık analiz raporları yazıldı.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+
+      <TimeLineElement title="Field Officer (part-time)" subtitle="Nov 2021 – Dec 2021 · UNICEF (İzmir)">
+        <ul class="list-disc ml-4 space-y-1">
+          <li>
+            <span class="lang-en">Represented UNICEF in face-to-face fundraising campaigns, promoting child-rights programs and engaging donors.</span>
+            <span class="lang-tr hidden">Yüz yüze bağış kampanyalarında UNICEF temsil edilerek çocuk hakları programları potansiyel bağışçılara tanıtıldı.</span>
+          </li>
+        </ul>
+      </TimeLineElement>
+    </div>
+  </section>
+
+  <section class="mb-14">
+    <h2 class="kg-title mb-6"><span class="lang-en">European projects</span><span class="lang-tr hidden">Avrupa projeleri</span></h2>
+    <div class="time-line-container">
+      <TimeLineElement title="Trainer · Inclusive Resilience (Erasmus+ KA220-YOU)" subtitle="Sep 2025 · Tirana, Albania">
+        <span class="lang-en">Facilitated disaster-resilience workshops for young Paralympic athletes, coordinated with the Turkish National Paralympic Committee.</span>
+        <span class="lang-tr hidden">Türkiye Milli Paralimpik Komitesi koordinasyonunda genç Paralimpik sporculara afete dayanıklılık atölyeleri verildi.</span>
+      </TimeLineElement>
+      <TimeLineElement title="Trainer & Educational Designer · Hearken the Youth (Erasmus+ KA220-YOU)" subtitle="May 2025 & Sep 2025 · Strasbourg & Ankara">
+        <span class="lang-en">Co-designed inclusion toolkits for deaf youth through sports, delivered in Strasbourg and Ankara.</span>
+        <span class="lang-tr hidden">İşitme engelli gençler için sporla sosyal içerme araç setleri ortak tasarlanıp Strazburg ve Ankara'da uygulandı.</span>
+      </TimeLineElement>
+    </div>
+  </section>
+
+  <section class="mb-14">
+    <h2 class="kg-title mb-6"><span class="lang-en">Education</span><span class="lang-tr hidden">Eğitim</span></h2>
+    <div class="time-line-container">
+      <TimeLineElement title="BA, International Relations (English-medium)" subtitle="Graduated Jun 2026 · Aydın Adnan Menderes University (transferred from İzmir Democracy University)">
+        <span class="lang-en">European integration, diplomatic history, security studies and international law.</span>
+        <span class="lang-tr hidden">Avrupa entegrasyonu, diplomatik tarih, güvenlik çalışmaları ve uluslararası hukuk.</span>
+      </TimeLineElement>
+      <TimeLineElement title="Associate Degree, Computer Programming" subtitle="Oct 2024 – Present · Anadolu University (Open Education)">
+        <span class="lang-en">Software foundations, relational databases and Python programming.</span>
+        <span class="lang-tr hidden">Yazılım temelleri, ilişkisel veritabanları ve Python programlama.</span>
+      </TimeLineElement>
+      <TimeLineElement title="Jean Monnet Summer School: The EU & Hybrid Threats" subtitle="Sep 2023 · Kadir Has University, İstanbul (5 ECTS · Grade: AA)">
+        <span class="lang-en">EU crisis response mechanisms and hybrid security challenges.</span>
+        <span class="lang-tr hidden">AB kriz müdahale mekanizmaları ve hibrit güvenlik tehditleri.</span>
+      </TimeLineElement>
+    </div>
+  </section>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <section class="kg-glass p-6">
+      <h2 class="kg-title mb-4"><span class="lang-en">Tools</span><span class="lang-tr hidden">Araçlar</span></h2>
+      <div class="flex flex-wrap gap-2">
+        <span class={pill}>MS Excel</span>
+        <span class={pill}>MS Word</span>
+        <span class={pill}>MS PowerPoint</span>
+        <span class={pill}>Google Workspace</span>
+        <span class={pill}>Python (basic)</span>
+        <span class={pill}><span class="lang-en">Data collection & analysis</span><span class="lang-tr hidden">Veri toplama & analiz</span></span>
+        <span class={pill}><span class="lang-en">Reporting</span><span class="lang-tr hidden">Raporlama</span></span>
+        <span class={pill}><span class="lang-en">Document & archive management</span><span class="lang-tr hidden">Belge & arşiv yönetimi</span></span>
+        <span class={pill}><span class="lang-en">Stakeholder communication</span><span class="lang-tr hidden">Paydaş iletişimi</span></span>
+      </div>
+    </section>
+    <section class="kg-glass p-6">
+      <h2 class="kg-title mb-4"><span class="lang-en">Languages</span><span class="lang-tr hidden">Diller</span></h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div><div class="text-white font-semibold text-sm"><span class="lang-en">Turkish</span><span class="lang-tr hidden">Türkçe</span></div><div class="text-xs text-primary"><span class="lang-en">Native</span><span class="lang-tr hidden">Ana dil</span></div></div>
+        <div><div class="text-white font-semibold text-sm"><span class="lang-en">English</span><span class="lang-tr hidden">İngilizce</span></div><div class="text-xs text-primary">C1</div></div>
+        <div><div class="text-white font-semibold text-sm"><span class="lang-en">Azerbaijani</span><span class="lang-tr hidden">Azerbaycan Türkçesi</span></div><div class="text-xs text-primary">B1</div></div>
+        <div><div class="text-white font-semibold text-sm"><span class="lang-en">French</span><span class="lang-tr hidden">Fransızca</span></div><div class="text-xs text-primary">A2</div></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

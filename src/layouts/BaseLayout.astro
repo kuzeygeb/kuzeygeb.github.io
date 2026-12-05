@@ -1,0 +1,65 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Interactions from "../components/Interactions.astro";
+import { ViewTransitions } from "astro:transitions";
+
+import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
+
+const {
+  image,
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  sideBarActiveItemID,
+  ogType,
+  fullWidth = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="kg_dark" class="scroll-smooth">
+  <head>
+    <BaseHead title={title} description={description} image={image} ogType={ogType} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      (function () {
+        function init() {
+          var els = document.querySelectorAll(".reveal:not(.is-in)");
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!("IntersectionObserver" in window) || reduce) {
+            els.forEach(function (el) { el.classList.add("is-in"); });
+            return;
+          }
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.12 });
+          els.forEach(function (el) { io.observe(el); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+        else init();
+      })();
+    </script>
+    {TRANSITION_API && <ViewTransitions />}
+  </head>
+  <body class="bg-base-100 text-base-content font-sans antialiased selection:bg-primary selection:text-primary-content">
+    <div class="min-h-screen flex flex-col">
+      <Header activeItemID={sideBarActiveItemID} />
+      {fullWidth ? (
+        <main class="grow"><slot /></main>
+      ) : (
+        <main class="grow w-full max-w-[1000px] mx-auto px-5 sm:px-8 pt-28 pb-16"><slot /></main>
+      )}
+      <Footer />
+    </div>
+    <Interactions />
+  </body>
+</html>

@@ -1,0 +1,66 @@
+---
+import LanguageToggle from "./LanguageToggle.astro";
+const { activeItemID } = Astro.props;
+const links = [
+  { id: "home", href: "/", en: "Home", tr: "Ana Sayfa" },
+  { id: "projects", href: "/projects", en: "Projects", tr: "Projeler" },
+  { id: "gallery", href: "/gallery", en: "Gallery", tr: "Galeri" },
+  { id: "blog", href: "/blog", en: "Blog", tr: "Blog" },
+  { id: "cv", href: "/cv", en: "CV", tr: "CV" },
+];
+---
+
+<header class="fixed top-0 inset-x-0 z-50">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6 pt-4">
+    <nav class="flex items-center justify-between gap-3 rounded-full border border-white/10 bg-[#040814]/60 backdrop-blur-md px-4 sm:px-5 py-2.5">
+      <a href="/" class="font-display font-extrabold tracking-[0.2em] text-sm text-white">KÇG</a>
+
+      <ul class="hidden md:flex items-center gap-1 text-sm">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class:list={[
+                "px-3 py-1.5 rounded-full transition-colors",
+                activeItemID === l.id ? "bg-white/10 text-white" : "text-white/70 hover:text-white",
+              ]}
+            >
+              <span class="lang-en">{l.en}</span><span class="lang-tr hidden">{l.tr}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <LanguageToggle />
+        <a
+          href="mailto:kuzeygebrecioglu@gmail.com"
+          class="hidden sm:inline-flex items-center rounded-full bg-white text-[#06122b] text-xs font-semibold px-4 py-2 hover:bg-white/90 transition"
+        >
+          <span class="lang-en">Get in touch</span><span class="lang-tr hidden">İletişim</span>
+        </a>
+        <details class="md:hidden relative">
+          <summary class="list-none cursor-pointer w-9 h-9 grid place-items-center rounded-full border border-white/15 text-white" aria-label="Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="w-4 h-4 stroke-current">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </summary>
+          <ul class="absolute right-0 mt-3 w-52 rounded-2xl border border-white/10 bg-[#0a1328]/95 backdrop-blur-md p-2 text-sm shadow-xl">
+            {links.map((l) => (
+              <li>
+                <a href={l.href} class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/10">
+                  <span class="lang-en">{l.en}</span><span class="lang-tr hidden">{l.tr}</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="mailto:kuzeygebrecioglu@gmail.com" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/10">
+                <span class="lang-en">Get in touch</span><span class="lang-tr hidden">İletişim</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </nav>
+  </div>
+</header>

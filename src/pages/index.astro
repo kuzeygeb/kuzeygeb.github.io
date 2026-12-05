@@ -1,0 +1,297 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AxisScene from "../components/AxisScene.astro";
+import NetworkBg from "../components/NetworkBg.astro";
+import { EMAIL, LINKEDIN_URL, GITHUB_URL, AXIS_URL } from "../config";
+
+const email = EMAIL;
+const linkedin = LINKEDIN_URL;
+
+const pillars = [
+  {
+    no: "01",
+    en: "Finance & audit",
+    tr: "Finans & denetim",
+    descEn: "Branch operations and documentation at Halkbank, plus a year of guideline-based quality evaluation where accuracy was the job.",
+    descTr: "Halkbank'ta şube operasyonları ve dokümantasyon; doğruluğun işin kendisi olduğu bir yıllık yönerge temelli kalite değerlendirme.",
+  },
+  {
+    no: "02",
+    en: "Data & analysis",
+    tr: "Veri & analiz",
+    descEn: "Public procurement analysis for Transparency International Türkiye, and Axis, a web-based analysis tool built on Monte Carlo simulation and multi-source country data.",
+    descTr: "Transparency International Türkiye için kamu alımı analizi ve Monte Carlo simülasyonu ile çok kaynaklı ülke verisine dayanan web tabanlı analiz aracı Axis.",
+  },
+  {
+    no: "03",
+    en: "Projects & partnerships",
+    tr: "Proje & paydaş yönetimi",
+    descEn: "Strategic partnerships on the board of Let's Do It! Türkiye, resource development for LCOY Türkiye 2026, and Erasmus+ projects delivered in France, Albania and Türkiye.",
+    descTr: "Let's Do It! Türkiye yönetim kurulunda stratejik ortaklıklar, LCOY Türkiye 2026'da kaynak geliştirme; Fransa, Arnavutluk ve Türkiye'de Erasmus+ projeleri.",
+  },
+];
+
+const stats = [
+  { value: "2,500+", en: "participants trained", tr: "eğitim verilen katılımcı" },
+  { value: "60+", en: "workshops delivered", tr: "atölye" },
+  { value: "15", en: "years of bank archive digitized", tr: "yıllık banka arşivi dijitale aktarıldı" },
+  { value: "3", en: "countries with Erasmus+ trainings", tr: "ülkede Erasmus+ eğitimi" },
+];
+
+const experience = [
+  {
+    period: "2025",
+    role: "Finance Intern",
+    roleTr: "Finans Stajyeri",
+    org: "Halkbank",
+    en: "Branch operations, transaction processing and the digitization of a 15-year paper archive.",
+    tr: "Şube operasyonları, işlem süreçleri ve 15 yıllık fiziki arşivin dijitalleştirilmesi.",
+  },
+  {
+    period: "2025",
+    role: "Research Intern",
+    roleTr: "Araştırma Stajyeri",
+    org: "Transparency International Türkiye",
+    en: "Public procurement monitoring and analysis for the Integrity Watch Project.",
+    tr: "Integrity Watch Projesi için kamu alımlarının izlenmesi ve analizi.",
+  },
+  {
+    period: "2024–25",
+    role: "Search Quality Specialist & AI Trainer",
+    roleTr: "Arama Kalitesi Uzmanı & AI Trainer",
+    org: "Gini Talent · Outlier",
+    en: "Evaluated search results and AI output against detailed written guidelines.",
+    tr: "Arama sonuçları ve yapay zekâ çıktılarının ayrıntılı yönergelere göre değerlendirilmesi.",
+  },
+  {
+    period: "2024–26",
+    role: "Training Coordinator → Director of Strategic Partnerships",
+    roleTr: "Eğitim Koordinatörü → Stratejik Ortaklıklar Direktörü",
+    org: "Let's Do It! Türkiye · LCOY Türkiye 2026",
+    en: "Coordinated nationwide trainings and delivered 60+ workshops to 2,500+ participants; joined the board in 2026 and worked on resource development for LCOY Türkiye 2026.",
+    tr: "Ülke çapında eğitim koordinasyonu ve 2.500'ü aşkın katılımcıya 60'tan fazla atölye; 2026'da yönetim kuruluna geçiş ve LCOY Türkiye 2026 kaynak geliştirme ekibinde görev.",
+  },
+  {
+    period: "2024",
+    role: "Field Researcher",
+    roleTr: "Saha Araştırmacısı",
+    org: "Ipsos",
+    en: "In-person surveys, interviews and data entry under methodological protocols.",
+    tr: "Metodolojik protokollere uygun yüz yüze anket, görüşme ve veri girişi.",
+  },
+];
+
+const axisTags = [
+  { en: "Monte Carlo simulation", tr: "Monte Carlo simülasyonu" },
+  { en: "Game theory", tr: "Oyun teorisi" },
+  { en: "Scenario analysis", tr: "Senaryo analizi" },
+  { en: "JavaScript", tr: "JavaScript" },
+];
+
+const field = [
+  {
+    img: "/Estonya Büyükelçisi Väino Reinart resepsiyonunda.jpg",
+    tagEn: "INTERPRETING",
+    tagTr: "ÇEVİRMENLİK",
+    en: "Consecutive interpreting for the Ambassador of Estonia",
+    tr: "Estonya Büyükelçisi için ardıl çevirmenlik",
+  },
+  {
+    img: "/Hearken the youth france.jpg",
+    tagEn: "ERASMUS+",
+    tagTr: "ERASMUS+",
+    en: "Trainings in Strasbourg, Tirana and Ankara",
+    tr: "Strazburg, Tiran ve Ankara'da eğitimler",
+  },
+];
+---
+
+<BaseLayout sideBarActiveItemID="home" fullWidth>
+  <section data-axis-hero class="kg-hero-bg relative overflow-hidden">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 pt-32 md:pt-40 pb-10 md:pb-24 grid md:grid-cols-[1.1fr_1fr] items-center gap-4">
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-xs text-white/85">
+          <span class="w-2 h-2 rounded-full bg-[#3ddc97] animate-pulse"></span>
+          <span class="lang-en">Based in İstanbul · Open to opportunities</span>
+          <span class="lang-tr hidden">İstanbul · Yeni fırsatlara açık</span>
+        </div>
+        <h1 class="font-display font-extrabold text-white leading-[1.25] tracking-tight text-[1.9rem] sm:text-5xl md:text-[2.5rem] lg:text-[3rem] xl:text-[3.5rem] mt-8">
+          KUZEY ÇAĞAN<br />GEBRECİOĞLU
+        </h1>
+        <p class="font-display text-white/70 tracking-[0.4em] text-[11px] sm:text-xs mt-5">
+          <span class="lang-en">PORTFOLIO · 2026</span><span class="lang-tr hidden">PORTFOLYO · 2026</span>
+        </p>
+        <p class="text-white text-lg sm:text-xl font-medium mt-7">
+          <span class="lang-en">Finance · Data · International affairs</span>
+          <span class="lang-tr hidden">Finans · Veri · Uluslararası ilişkiler</span>
+        </p>
+        <p class="text-white/75 max-w-md mt-3 leading-relaxed">
+          <span class="lang-en">International Relations graduate with banking, data analysis and project leadership experience.</span>
+          <span class="lang-tr hidden">Bankacılık, veri analizi ve proje yönetimi deneyimine sahip bir Uluslararası İlişkiler mezunu.</span>
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href="/cv" class="inline-flex items-center rounded-full bg-white text-[#06122b] font-semibold text-sm px-6 py-3 hover:bg-white/90 transition">
+            <span class="lang-en">View CV</span><span class="lang-tr hidden">CV'yi incele</span>
+          </a>
+          <a href={`mailto:${email}`} class="inline-flex items-center rounded-full border border-white/40 text-white text-sm px-6 py-3 hover:bg-white/10 transition">
+            <span class="lang-en">Get in touch</span><span class="lang-tr hidden">İletişime geç</span>
+          </a>
+        </div>
+      </div>
+      <AxisScene class="h-[340px] sm:h-[440px] md:h-[560px]" />
+    </div>
+  </section>
+  <div class="h-px bg-white/70"></div>
+
+  <section id="about" class="mx-auto max-w-[1100px] px-5 sm:px-8 pt-24 pb-12">
+    <h2 class="kg-title text-center reveal">
+      <span class="lang-en">Introduction</span><span class="lang-tr hidden">Tanışalım</span>
+    </h2>
+    <p class="text-xl sm:text-2xl text-center text-white/85 leading-relaxed font-medium tracking-tight max-w-3xl mx-auto mt-6 reveal">
+      <span class="lang-en">I'm an International Relations graduate who turns analysis into decisions. My experience spans a bank branch, a transparency watchdog, AI quality evaluation and a youth climate conference, and I'm now building my career in finance and data.</span>
+      <span class="lang-tr hidden">Analizi karara dönüştüren bir Uluslararası İlişkiler mezunuyum. Deneyimim bir banka şubesinden şeffaflık kuruluşuna, yapay zekâ kalite değerlendirmesinden gençlik iklim konferansına uzanıyor; kariyerimi şimdi finans ve veri alanında kuruyorum.</span>
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-14">
+      {pillars.map((p) => (
+        <article class="kg-glass kg-glass-hover p-6 reveal">
+          <div class="font-display text-xs tracking-[0.3em] text-primary">{p.no}</div>
+          <h3 class="text-lg font-semibold text-white mt-4">
+            <span class="lang-en">{p.en}</span><span class="lang-tr hidden">{p.tr}</span>
+          </h3>
+          <p class="text-sm text-white/65 leading-relaxed mt-2">
+            <span class="lang-en">{p.descEn}</span><span class="lang-tr hidden">{p.descTr}</span>
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-10 border-t border-white/10 text-center">
+      {stats.map((s) => (
+        <div class="reveal">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-white" data-count>{s.value}</div>
+          <div class="text-xs text-white/55 mt-1">
+            <span class="lang-en">{s.en}</span><span class="lang-tr hidden">{s.tr}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="experience" class="mx-auto max-w-[1100px] px-5 sm:px-8 py-16">
+    <div class="flex items-end justify-between gap-4 reveal">
+      <h2 class="kg-title">
+        <span class="lang-en">Experience</span><span class="lang-tr hidden">Deneyim</span>
+      </h2>
+      <a href="/cv" class="text-sm text-primary hover:underline">
+        <span class="lang-en">Full CV →</span><span class="lang-tr hidden">CV'nin tamamı →</span>
+      </a>
+    </div>
+    <div class="mt-8 divide-y divide-white/10 border-y border-white/10">
+      {experience.map((item) => (
+        <div class="grid md:grid-cols-[110px_1fr_1.2fr] gap-2 md:gap-6 py-6 reveal">
+          <div class="font-display text-sm text-white/50 tracking-wider">{item.period}</div>
+          <div>
+            <div class="text-white font-semibold">
+              <span class="lang-en">{item.role}</span><span class="lang-tr hidden">{item.roleTr}</span>
+            </div>
+            <div class="text-sm text-primary mt-0.5">{item.org}</div>
+          </div>
+          <p class="text-sm text-white/65 leading-relaxed">
+            <span class="lang-en">{item.en}</span><span class="lang-tr hidden">{item.tr}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="projects" class="mx-auto max-w-[1100px] px-5 sm:px-8 py-16">
+    <h2 class="kg-title reveal">
+      <span class="lang-en">Featured project</span><span class="lang-tr hidden">Öne çıkan proje</span>
+    </h2>
+    <div class="kg-glass kg-glass-hover mt-8 p-6 sm:p-10 grid md:grid-cols-[1.2fr_1fr] gap-10 items-center reveal">
+      <div>
+        <span class="inline-flex items-center gap-2 text-xs text-[#3ddc97] border border-[#3ddc97]/30 rounded-full px-3 py-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#3ddc97]"></span>
+          <span class="lang-en">Live web app</span><span class="lang-tr hidden">Canlı web uygulaması</span>
+        </span>
+        <h3 class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-5">AXIS</h3>
+        <p class="text-white/80 mt-2">
+          <span class="lang-en">International relations analysis tool</span>
+          <span class="lang-tr hidden">Uluslararası ilişkiler analiz aracı</span>
+        </p>
+        <p class="text-sm text-white/65 leading-relaxed mt-4">
+          <span class="lang-en">A web-based tool that combines Monte Carlo simulation, game theory and discourse analysis with country data from sources such as the World Bank, SIPRI and GDELT. It covers 193 countries and supports bilateral, coalition and scenario analysis.</span>
+          <span class="lang-tr hidden">Monte Carlo simülasyonu, oyun teorisi ve söylem analizini Dünya Bankası, SIPRI ve GDELT gibi kaynaklardan gelen ülke verileriyle birleştiren web tabanlı bir araç. 193 ülkeyi kapsıyor; ikili ilişki, koalisyon ve senaryo analizi yapabiliyor.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          {axisTags.map((tag) => (
+            <span class="inline-flex rounded-full border border-white/15 px-3 py-1 text-xs text-white/75">
+              <span class="lang-en">{tag.en}</span><span class="lang-tr hidden">{tag.tr}</span>
+            </span>
+          ))}
+        </div>
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href={AXIS_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-white text-[#06122b] font-semibold text-sm px-5 py-2.5 hover:bg-white/90 transition">
+            <span class="lang-en">Launch Axis ↗</span><span class="lang-tr hidden">Axis'i aç ↗</span>
+          </a>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-white/30 text-white text-sm px-5 py-2.5 hover:bg-white/10 transition">
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+      <div class="kg-orbit w-full max-w-[320px] mx-auto"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="text-center mt-8 reveal">
+      <a href="/projects" class="inline-flex items-center rounded-full border border-white/20 text-white/85 text-sm px-5 py-2.5 hover:bg-white/10 transition">
+        <span class="lang-en">All projects →</span><span class="lang-tr hidden">Tüm projeler →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1100px] px-5 sm:px-8 py-16">
+    <h2 class="kg-title reveal">
+      <span class="lang-en">In the field</span><span class="lang-tr hidden">Sahadan</span>
+    </h2>
+    <div class="grid md:grid-cols-2 gap-4 mt-8">
+      {field.map((f) => (
+        <a href="/gallery" class="group relative block overflow-hidden rounded-[1.25rem] border border-white/10 aspect-[4/3] reveal">
+          <img src={encodeURI(f.img)} alt={f.en} loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#03060f] via-[#03060f]/40 to-transparent"></div>
+          <div class="absolute bottom-0 p-6">
+            <div class="font-display text-[11px] tracking-[0.25em] text-primary">
+              <span class="lang-en">{f.tagEn}</span><span class="lang-tr hidden">{f.tagTr}</span>
+            </div>
+            <div class="text-white text-lg font-semibold mt-2">
+              <span class="lang-en">{f.en}</span><span class="lang-tr hidden">{f.tr}</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="mx-auto max-w-[1100px] px-5 sm:px-8 pt-16 pb-24">
+    <div class="kg-glass relative overflow-hidden p-8 sm:p-14 text-center reveal">
+      <NetworkBg />
+      <div class="relative z-10">
+        <img src={encodeURI("/profil fotoğrafı.jpg")} alt="Kuzey Çağan Gebrecioğlu" width="96" height="96" class="w-24 h-24 rounded-full object-cover mx-auto ring-2 ring-white/20" />
+        <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white mt-8 tracking-tight">
+          <span class="lang-en">LET'S TALK</span><span class="lang-tr hidden">KONUŞALIM</span>
+        </h2>
+        <p class="text-white/70 max-w-xl mx-auto mt-4 leading-relaxed">
+          <span class="lang-en">Open to roles in audit, finance, data and international projects.</span>
+          <span class="lang-tr hidden">Denetim, finans, veri ve uluslararası projelerdeki pozisyonlara açığım.</span>
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+          <a href={`mailto:${email}`} class="inline-flex items-center rounded-full bg-white text-[#06122b] font-semibold text-sm px-6 py-3 hover:bg-white/90 transition">
+            <span class="lang-en">Send an email</span><span class="lang-tr hidden">E-posta gönder</span>
+          </a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-white/30 text-white text-sm px-6 py-3 hover:bg-white/10 transition">LinkedIn ↗</a>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-white/30 text-white text-sm px-6 py-3 hover:bg-white/10 transition">GitHub ↗</a>
+        </div>
+        <p class="text-sm text-white/45 mt-6">{email}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

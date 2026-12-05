@@ -1,0 +1,118 @@
+/* Hero background */
+.kg-hero-bg {
+  background: linear-gradient(180deg, #03060f 0%, #0a1a3c 42%, #2f66a6 80%, #a8cbe8 100%);
+}
+
+/* Section titles */
+.kg-title {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #7fb4ff;
+}
+
+/* Glass cards */
+.kg-glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+}
+.kg-glass-hover {
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+.kg-glass-hover:hover {
+  border-color: rgba(127, 180, 255, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Reveal on scroll */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Axis orbit graphic */
+.kg-orbit { position: relative; aspect-ratio: 1; }
+.kg-orbit span { position: absolute; inset: 0; margin: auto; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.18); }
+.kg-orbit span:nth-child(1) { width: 92%; height: 92%; border-top-color: #e08f5f; animation: kg-spin 28s linear infinite; }
+.kg-orbit span:nth-child(2) { width: 68%; height: 68%; border-left-color: #7fb4ff; animation: kg-spin 18s linear infinite reverse; }
+.kg-orbit span:nth-child(3) { width: 42%; height: 42%; border-bottom-color: #a8cbe8; animation: kg-spin 12s linear infinite; }
+.kg-orbit span:nth-child(4) { width: 16%; height: 16%; border: none; background: radial-gradient(circle at 35% 30%, #ffffff, #9fb3cc 45%, #31415c 100%); }
+@keyframes kg-spin { to { transform: rotate(360deg); } }
+
+/* 3D fallback (no WebGL) */
+.axis-fallback {
+  background: radial-gradient(circle at 50% 50%, rgba(230, 236, 244, 0.85) 0 12%, rgba(127, 180, 255, 0.22) 13% 30%, transparent 31%);
+}
+
+/* Mobile menu marker */
+summary::-webkit-details-marker { display: none; }
+
+/* Timeline last-child line removal */
+.time-line-container > div:last-child .kg-tl-line { display: none; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #7fb4ff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Gallery card entrance animation */
+.gallery-card { animation: fadeInUp 0.4s ease-out both; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.gallery-card:nth-child(1) { animation-delay: 0.02s; }
+.gallery-card:nth-child(2) { animation-delay: 0.06s; }
+.gallery-card:nth-child(3) { animation-delay: 0.10s; }
+.gallery-card:nth-child(4) { animation-delay: 0.14s; }
+.gallery-card:nth-child(5) { animation-delay: 0.18s; }
+.gallery-card:nth-child(6) { animation-delay: 0.22s; }
+.gallery-card:nth-child(7) { animation-delay: 0.26s; }
+.gallery-card:nth-child(8) { animation-delay: 0.30s; }
+.gallery-card:nth-child(9) { animation-delay: 0.34s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card, .kg-orbit span { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}/* Kartlarda 3D eğim ve imleç ışığı */
+.kg-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.15s ease-out, border-color 0.3s ease, background-color 0.3s ease;
+}
+.kg-tilt:hover {
+  background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(127, 180, 255, 0.14), transparent 45%);
+}
+
+/* Sayaçlar */
+[data-count] { font-variant-numeric: tabular-nums; }
+
+/* CV zaman çizelgesi */
+.kg-tl-dot, .kg-tl-line { background: #7fb4ff; }
+.js .kg-tl-dot {
+  background: #0a1328;
+  border: 2px solid #7fb4ff;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.js .kg-tl-item.is-active .kg-tl-dot {
+  background: #7fb4ff;
+  box-shadow: 0 0 0 4px rgba(127, 180, 255, 0.15), 0 0 14px rgba(127, 180, 255, 0.5);
+}
+.js .kg-tl-line {
+  background: linear-gradient(to bottom, #7fb4ff var(--fill, 0%), rgba(127, 180, 255, 0.18) var(--fill, 0%));
+}
